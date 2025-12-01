@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothes D.C.O. - Tienda de Ropa Online</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de Tailwind y Font Inter (moderna) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4f46e5', // Indigo vibrante
+                        'secondary': '#f97316', // Naranja para acentos
+                        'background': '#f9fafb', // Fondo muy claro
+                        'dark-text': '#1f2937', // Texto oscuro
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    keyframes: {
+                        slideInRight: {
+                            '0%': { transform: 'translateX(100%)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    },
+                    animation: {
+                        slideInRight: 'slideInRight 0.5s ease-out forwards',
+                        fadeIn: 'fadeIn 0.3s ease-out forwards',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilo para el contenedor del slider */
+        .slider-container {
+            overflow: hidden;
+            position: relative;
+        }
+        /* Clase para el slider de la galería de producto */
+        .product-image-gallery {
+            display: flex;
+            transition: transform 0.3s ease-in-out;
+        }
+        .product-image-gallery img {
+            min-width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+        /* Estilo para que la imagen principal del producto se deslice */
+        .product-image.animate-slide {
+            animation: slideInRight 0.5s ease-out forwards;
+        }
+        /* Iconos de redes sociales */
+        .social-icon {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .social-icon:hover {
+            transform: translateY(-3px) scale(1.1);
+        }
+        /* Esconder la barra de desplazamiento en el cuerpo para un look más limpio */
+        body {
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-dark-text bg-background">
+
+    <!-- Navegación y Encabezado -->
+    <header class="sticky top-0 z-20 bg-white shadow-md">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <!-- Nombre de la tienda actualizado a Clothes D.C.O. -->
+            <a href="#" class="text-2xl font-bold text-primary">Clothes D.C.O.</a>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#home" class="text-dark-text hover:text-primary transition duration-150">Inicio</a>
+                <a href="#collections" class="text-dark-text hover:text-primary transition duration-150">Colecciones</a>
+                <a href="#about" class="text-dark-text hover:text-primary transition duration-150">Nosotros</a>
+                <a href="#contact" class="text-dark-text hover:text-primary transition duration-150">Contacto</a>
+            </nav>
+            <button id="cart-button" class="relative p-2 rounded-full hover:bg-gray-100 transition duration-150 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-dark-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-secondary rounded-full">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="min-h-screen">
+        <!-- Sección Principal (Slider de Imágenes) -->
+        <section id="home" class="slider-container h-[50vh] md:h-[70vh] relative">
+            <div id="hero-slider" class="flex h-full transition-transform duration-700 ease-in-out">
+                <!-- Imagen 1 -->
+                <div class="min-w-full h-full bg-cover bg-center rounded-b-lg shadow-lg" style="background-image: url('https://placehold.co/1200x800/22223b/e9dffc?text=MODA+URBANA');">
+                    <div class="h-full flex items-center justify-start p-8 md:p-20 bg-black bg-opacity-30">
+                        <div class="text-white max-w-lg">
+                            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 animate-fadeIn">Estilo de Vida</h1>
+                            <p class="text-lg md:text-2xl mb-6">Nueva Colección - Hasta 35% de Descuento.</p>
+                            <a href="#collections" class="inline-block px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-xl hover:bg-indigo-600 transition duration-300 transform hover:scale-105">Comprar Ahora</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Imagen 2 -->
+                <div class="min-w-full h-full bg-cover bg-center rounded-b-lg shadow-lg" style="background-image: url('https://placehold.co/1200x800/f0b83b/333333?text=BÁSICOS+D.C.O');">
+                    <div class="h-full flex items-center justify-start p-8 md:p-20 bg-black bg-opacity-30">
+                        <div class="text-dark-text max-w-lg">
+                            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 animate-fadeIn text-white">Básicos Imprescindibles</h1>
+                            <p class="text-lg md:text-2xl mb-6 text-white">Encuentra tus prendas favoritas de siempre.</p>
+                            <a href="#collections" class="inline-block px-6 py-3 bg-secondary text-white font-semibold rounded-lg shadow-xl hover:bg-orange-600 transition duration-300 transform hover:scale-105">Ver Catálogo</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Imagen 3 -->
+                <div class="min-w-full h-full bg-cover bg-center rounded-b-lg shadow-lg" style="background-image: url('https://placehold.co/1200x800/d64550/ffffff?text=OFERTA+LIMITADA');">
+                    <div class="h-full flex items-center justify-start p-8 md:p-20 bg-black bg-opacity-30">
+                        <div class="text-white max-w-lg">
+                            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 animate-fadeIn">Oferta Flash</h1>
+                            <p class="text-lg md:text-2xl mb-6">Solo por esta semana, ¡grandes descuentos!</p>
+                            <a href="#collections" class="inline-block px-6 py-3 bg-white text-dark-text font-semibold rounded-lg shadow-xl hover:bg-gray-200 transition duration-300 transform hover:scale-105">¡No te lo Pierdas!</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Indicadores de Slider (Opcional) -->
+            <div id="hero-dots" class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-3">
+                <button class="w-3 h-3 bg-white rounded-full opacity-50 focus:outline-none transition duration-300" data-index="0"></button>
+                <button class="w-3 h-3 bg-white rounded-full opacity-50 focus:outline-none transition duration-300" data-index="1"></button>
+                <button class="w-3 h-3 bg-white rounded-full opacity-50 focus:outline-none transition duration-300" data-index="2"></button>
+            </div>
+        </section>
+
+        <!-- Sección de Colecciones y Productos -->
+        <section id="collections" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-dark-text">Descubre Nuestras Colecciones</h2>
+
+            <!-- Filtros de Colecciones -->
+            <div id="collection-tabs" class="flex justify-center space-x-4 mb-12 flex-wrap">
+                <!-- Los botones de colecciones se generarán con JS -->
+            </div>
+
+            <!-- Contenedor de Productos -->
+            <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Las tarjetas de productos se generarán aquí -->
+            </div>
+        </section>
+
+        <!-- Sección Nosotros -->
+        <section id="about" class="py-16 md:py-24 bg-white px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-6 text-primary">Nuestra Historia</h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    En Clothes D.C.O., creemos que la moda debe ser cómoda, elegante y accesible. Nacimos en Guatemala con la misión de ofrecer prendas de alta calidad que te hagan sentir bien en tu propia piel, sin importar la ocasión.
+                    Nuestro compromiso es con la sostenibilidad y el diseño local.
+                </p>
+                <img src="https://lh3.googleusercontent.com/a/ACg8ocIuaoIxFo_l3ffQk3dUhsCuwWriL1_cFXSfRbN7Ijk1WKfZjw=s288-c-no" alt="[Equipo Clothes D.C.O.]" class="mx-auto rounded-lg shadow-xl mb-4 transform hover:scale-[1.02] transition duration-500 ease-in-out" />
+            </div>
+        </section>
+
+        <!-- Sección Contacto -->
+        <section id="contact" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-6 text-dark-text">Hablemos</h2>
+                <p class="text-lg text-gray-600 mb-10">
+                    Estamos listos para ayudarte con cualquier consulta. ¡Síguenos en nuestras redes!
+                </p>
+                
+                <!-- Redes Sociales -->
+                <div class="flex justify-center space-x-8 mb-10">
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/" target="_blank" class="social-icon text-blue-600 hover:text-blue-800">
+                        <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15h-2v-3h2V9.5C10 7.57 11.23 6 13.5 6c1.03 0 1.9.08 2.16.12v2.5h-1.61c-1.14 0-1.37.59-1.37 1.34V12h3l-.47 3h-2.53v6.79c4.56-.93 8-4.96 8-9.8z"/></svg>
+                    </a>
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/" target="_blank" class="social-icon text-pink-600 hover:text-pink-800">
+                        <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.33 14.17c-.42.42-1.04.64-1.67.64h-3.32c-.63 0-1.25-.22-1.67-.64-.42-.42-.64-1.04-.64-1.67v-3.32c0-.63.22-1.25.64-1.67.42-.42 1.04-.64 1.67-.64h3.32c.63 0 1.25.22 1.67.64.42.42.64 1.04.64 1.67v3.32c0 .63-.22 1.25-.64 1.67zM12 9.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM17.5 7.75c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
+                    </a>
+                    <!-- TikTok -->
+                    <a href="https://www.tiktok.com/" target="_blank" class="social-icon text-black hover:text-gray-700">
+                        <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M12.44 2.05C10.05 2.54 8.01 4.5 7.5 6.89c-.51 2.39 1.09 4.39 3.09 5.39V19.5c0 .28-.22.5-.5.5s-.5-.22-.5-.5V14h-1v5.5c0 2.21 1.79 4 4 4s4-1.79 4-4V7.5c0-.97-.36-1.89-1-2.59V7.5h-1V5.5c0-.55-.45-1-1-1h-.5c-.55 0-1 .45-1 1v2.5H12V2.5c0-.28.22-.5.5-.5s.5.22.5.5v2.85c2.44-.76 4.79-.11 6.16 1.83.69 1 .9 2.22.65 3.37-.25 1.15-.9 2.12-1.74 2.89-.59.54-1.32.93-2.11 1.17V12c-.55 0-1 .45-1 1v6.5c0 .28.22.5.5.5s.5-.22.5-.5v-6.5h1.5v6.5c0 1.65-1.35 3-3 3s-3-1.35-3-3V13c0-.55-.45-1-1-1h-.5c-2.21 0-4-1.79-4-4V6.5c0-.55-.45-1-1-1H7.5c-1.38 0-2.5-1.12-2.5-2.5V3c0-.55.45-1 1-1h2.5c.55 0 1 .45 1 1v2.5h1.99V3.05c0-.55.45-1 1-1h.45z"/></svg>
+                    </a>
+                </div>
+
+                <div class="text-gray-600">
+                    <p class="font-semibold">Correo Electrónico:</p>
+                    <p>contacto@clothesdco.gt</p>
+                    <p class="mt-4 font-semibold">Teléfono:</p>
+                    <p>+502 5555-4444</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-text text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <!-- Nombre de la tienda actualizado a Clothes D.C.O. -->
+            <p>&copy; 2025 Clothes D.C.O. Todos los derechos reservados.</p>
+            <p class="text-sm mt-2">Hecho con estilo en Guatemala. Moneda utilizada: Quetzal (Q).</p>
+        </div>
+    </footer>
+
+    <!-- ========================================================================= -->
+    <!-- MODALES: Carrito, Producto y Confirmación de Pedido -->
+    <!-- ========================================================================= -->
+
+    <!-- 1. Modal de Configuración de Producto (Añadir al Carrito) -->
+    <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden items-center justify-center p-4 transition-opacity duration-300">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto transform scale-95 opacity-0 transition-all duration-300" id="product-modal-content">
+            <div class="grid md:grid-cols-2">
+                <!-- Columna de Imágenes del Producto -->
+                <div class="relative overflow-hidden bg-gray-100 rounded-l-xl p-4 flex items-center justify-center">
+                    <div id="product-image-container" class="w-full h-96 relative">
+                        <!-- La imagen del producto se carga aquí y se anima al cambiar de color -->
+                    </div>
+                </div>
+
+                <!-- Columna de Detalles y Opciones -->
+                <div class="p-8">
+                    <div class="flex justify-between items-start">
+                        <h3 id="modal-product-name" class="text-3xl font-bold text-dark-text"></h3>
+                        <button onclick="closeProductModal()" class="text-gray-400 hover:text-gray-600 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+
+                    <p id="modal-product-price" class="text-2xl font-light text-secondary mt-2 mb-6"></p>
+
+                    <!-- Opciones de Color -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold mb-2">Color:</label>
+                        <div id="modal-color-options" class="flex space-x-3">
+                            <!-- Botones de color se inyectan aquí -->
+                        </div>
+                    </div>
+
+                    <!-- Opciones de Talla (Botones) -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold mb-2">Talla:</label>
+                        <div id="modal-size-options" class="flex flex-wrap gap-3">
+                            <!-- Botones de talla se inyectan aquí -->
+                        </div>
+                        <p id="size-error" class="text-red-500 text-sm mt-2 hidden">Por favor, selecciona una talla.</p>
+                    </div>
+
+                    <!-- Cantidad -->
+                    <div class="mb-8">
+                        <label for="modal-quantity" class="block text-sm font-semibold mb-2">Cantidad:</label>
+                        <input type="number" id="modal-quantity" value="1" min="1" class="w-24 p-2 border border-gray-300 rounded-lg text-center focus:border-primary focus:ring-1 focus:ring-primary transition" oninput="this.value = Math.max(1, parseInt(this.value) || 1)">
+                    </div>
+
+                    <!-- Botón Añadir al Carrito -->
+                    <button id="add-to-cart-btn" class="w-full py-3 bg-primary text-white font-bold rounded-xl shadow-lg hover:bg-indigo-600 transition duration-300 transform hover:scale-[1.01]">
+                        Añadir al Carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Modal de Carrito de Compras -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden items-center justify-center p-4 transition-opacity duration-300">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto transform scale-95 opacity-0 transition-all duration-300" id="cart-modal-content">
+            <div class="p-6">
+                <div class="flex justify-between items-center border-b pb-4 mb-4">
+                    <h3 class="text-3xl font-bold text-dark-text">Tu Carrito de Compras</h3>
+                    <button onclick="closeCartModal()" class="text-gray-400 hover:text-gray-600 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <div id="cart-items-container" class="space-y-4 min-h-[100px]">
+                    <!-- Ítems del carrito se inyectan aquí -->
+                    <p id="empty-cart-message" class="text-center text-gray-500 py-10">Tu carrito está vacío.</p>
+                </div>
+
+                <div class="mt-6 pt-4 border-t">
+                    <div class="flex justify-between items-center text-xl font-bold text-dark-text">
+                        <span>Total:</span>
+                        <span id="cart-total">Q 0.00</span>
+                    </div>
+                    <button onclick="openOrderModal()" id="checkout-btn" class="w-full mt-6 py-3 bg-secondary text-white font-bold rounded-xl shadow-lg hover:bg-orange-600 transition duration-300 transform hover:scale-[1.01] disabled:opacity-50" disabled>
+                        Realizar Pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Modal de Confirmación de Pedido (WhatsApp) -->
+    <div id="order-modal" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden items-center justify-center p-4 transition-opacity duration-300">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto transform scale-95 opacity-0 transition-all duration-300" id="order-modal-content">
+            <div class="p-6">
+                <div class="flex justify-between items-center border-b pb-4 mb-4">
+                    <h3 class="text-3xl font-bold text-primary">Detalles del Pedido</h3>
+                    <button onclick="closeOrderModal()" class="text-gray-400 hover:text-gray-600 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <form id="order-form" class="space-y-4">
+                    <div>
+                        <label for="client-name" class="block text-sm font-semibold mb-1">Nombre y Apellido del Cliente (*)</label>
+                        <input type="text" id="client-name" required class="w-full p-3 border border-gray-300 rounded-lg focus:border-primary focus:ring-1 focus:ring-primary transition">
+                    </div>
+                    <div>
+                        <label for="receiver-phone" class="block text-sm font-semibold mb-1">Teléfono de Quien Recibe (*)</label>
+                        <!-- Se incluye el prefijo de Guatemala (+502) para mayor claridad -->
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">+502</span>
+                            <input type="tel" id="receiver-phone" pattern="[0-9]{8}" placeholder="Ej: 55554444 (8 dígitos)" required class="w-full p-3 pl-16 border border-gray-300 rounded-lg focus:border-primary focus:ring-1 focus:ring-primary transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="delivery-address" class="block text-sm font-semibold mb-1">Dirección de Entrega (*)</label>
+                        <textarea id="delivery-address" rows="3" required class="w-full p-3 border border-gray-300 rounded-lg focus:border-primary focus:ring-1 focus:ring-primary transition"></textarea>
+                    </div>
+                    <p class="text-sm text-gray-500 italic">(*) Campos obligatorios.</p>
+
+                    <button type="submit" class="w-full py-3 bg-green-500 text-white font-bold rounded-xl shadow-lg hover:bg-green-600 transition duration-300 transform hover:scale-[1.01] flex items-center justify-center space-x-2">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M1.84 13.93l1.84 5.91a2 2 0 001.9.95h12.84a2 2 0 001.9-.95l1.84-5.91c.24-.76.13-1.63-.3-2.31a2.82 2.82 0 00-2.36-1.12H4.59a2.82 2.82 0 00-2.36 1.12c-.43.68-.54 1.55-.39 2.31zM12 21.5c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zM17 12a1 1 0 110-2 1 1 0 010 2zm-5 0a1 1 0 110-2 1 1 0 010 2zM7 12a1 1 0 110-2 1 1 0 010 2z"/></svg>
+                        <span>Confirmar y Enviar por WhatsApp</span>
+                    </button>
+                    <p class="text-sm text-center text-gray-500">Se enviará el pedido al número <span class="font-bold">+502 3738-0732</span></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // =========================================================================
+        // DATOS MOCKUP (Productos y Colecciones) - ACTUALIZADOS
+        // =========================================================================
+
+        const PRODUCTS_DATA = [
+            { id: 1, name: "Crop Top 'Snoopy'", price: 210.00, collection: 'Crop Top', description: 'El top perfecto para un look casual y veraniego.', colors: [
+                { name: 'Blanco', code: 'white', image: 'https://lh3.googleusercontent.com/pw/AP1GczOmihfEQ7ZbooXmXdXXzunGod2R8i1v7VwWP_qPCECUDYWl3wTZ16ce0M-1JtfdtX0C8i82M3vLg0osgqq4cifGJnqemV86Zbe6PF-t4v9Ihmmx4SQkgbWNbQYetG7c4gJqUEuzFsBVz_Ujas4gQNc=w374-h633-s-no-gm?authuser=0' },
+                { name: 'Negro', code: 'black', image: 'https://placehold.co/400x500/ffffff/1f2937?text=Crop+Top+Blanco' },
+            ], sizes: ['S', 'M', 'L'] },
+            { id: 2, name: "Set 'Snoopy' Pijama", price: 450.00, collection: 'Snoopy', description: 'Pijama de algodón con estampado clásico de Snoopy.', colors: [
+                { name: 'Azul Marino', code: 'navy', image: 'https://drive.google.com/file/d/1VSPcoPQsStvEfE4zupegt-aPDKh7-paB/view?usp=sharing' },
+                { name: 'Rojo', code: 'red', image: 'https://placehold.co/400x500/ff0000/ffffff?text=Pijama+Snoopy+Roja' },
+            ], sizes: ['M', 'L', 'XL'] },
+            { id: 3, name: "Conjunto Deportivo 'Active'", price: 580.00, collection: 'Conjuntos', description: 'Leggings y top a juego con tejido transpirable.', colors: [
+                { name: 'Negro', code: 'black', image: 'https://placehold.co/400x500/000000/ffffff?text=Conjunto+Deportivo+Negro' },
+                { name: 'Verde', code: 'green', image: 'https://placehold.co/400x500/008000/ffffff?text=Conjunto+Deportivo+Verde' },
+            ], sizes: ['XS', 'S', 'M'] },
+            { id: 4, name: "Crop Top Básico Tirantes", price: 150.00, collection: 'Crop Top', description: 'Básico esencial con tirantes ajustables.', colors: [
+                { name: 'Negro', code: 'black', image: 'https://placehold.co/400x500/000000/ffffff?text=Crop+Top+Basico+Negro' },
+                { name: 'Gris', code: 'gray', image: 'https://placehold.co/400x500/808080/ffffff?text=Crop+Top+Basico+Gris' },
+            ], sizes: ['S', 'M', 'L'] },
+            { id: 5, name: "Conjunto de Falda y Blusa", price: 420.00, collection: 'Conjuntos', description: 'Conjunto elegante para eventos casuales.', colors: [
+                { name: 'Crema', code: 'cream', image: 'https://placehold.co/400x500/fffdd0/000000?text=Conjunto+Falda+Crema' },
+            ], sizes: ['S', 'M', 'L'] },
+            { id: 6, name: "Suéter Navideño 'Rudolph'", price: 380.00, collection: 'Navidad', description: 'Suéter temático con un diseño divertido de Rudolph.', colors: [
+                { name: 'Rojo', code: 'red', image: 'https://placehold.co/400x500/b22222/ffffff?text=Sueter+Navidad+Rojo' },
+                { name: 'Verde', code: 'green', image: 'https://placehold.co/400x500/006400/ffffff?text=Sueter+Navidad+Verde' },
+            ], sizes: ['S', 'M', 'L', 'XL'] },
+            { id: 7, name: "Taza de Snoopy Navideña", price: 120.00, collection: 'Snoopy', description: 'Taza de colección con Snoopy y detalles navideños.', colors: [
+                { name: 'Blanco', code: 'white', image: 'https://placehold.co/400x500/ffffff/000000?text=Taza+Snoopy+Navidad' },
+            ], sizes: ['Única'] },
+        ];
+
+        // Definiciones de colecciones actualizadas
+        const COLLECTIONS_DATA = [
+            { id: 'Todos', name: 'Todos los Productos' },
+            { id: 'Crop Top', name: 'Colección Crop Top' },
+            { id: 'Snoopy', name: 'Colección Snoopy' },
+            { id: 'Conjuntos', name: 'Colección Conjuntos' },
+            { id: 'Navidad', name: 'Colección Navidad' },
+        ];
+
+        // Estado Global
+        let cart = [];
+        let currentCollection = 'Todos';
+        let selectedProduct = null;
+        let selectedColor = null;
+        let selectedSize = null;
+        
+        // Variables globales para el slider (se inicializan en window.onload)
+        let slider = null;
+        let dots = [];
+        let currentSlide = 0;
+        const totalSlides = 3; 
+
+        // FIX: Variables globales para cachear elementos del DOM del carrito (Punto 1 de la corrección)
+        let cartItemsContainer = null;
+        let cartTotalSpan = null;
+        let emptyCartMessage = null;
+        let checkoutButton = null;
+
+
+        // =========================================================================
+        // UTILIDADES Y FORMATO
+        // =========================================================================
+
+        /** Formatea un número como moneda Quetzal (Q) de Guatemala. */
+        const formatCurrency = (amount) => {
+            return `Q ${amount.toFixed(2)}`;
+        };
+
+        // =========================================================================
+        // LÓGICA DE COLECCIONES Y PRODUCTOS (Renderizado)
+        // =========================================================================
+
+        /** Renderiza los botones de colección y el primer set de productos. */
+        const renderCollectionsAndProducts = () => {
+            const tabsContainer = document.getElementById('collection-tabs');
+            const productListContainer = document.getElementById('product-list');
+
+            if (!tabsContainer || !productListContainer) {
+                console.error("Error en renderCollectionsAndProducts: Faltan contenedores de colecciones o productos.");
+                return;
+            }
+
+            tabsContainer.innerHTML = '';
+
+            // 1. Renderizar Pestañas/Filtros de Colección
+            COLLECTIONS_DATA.forEach(col => {
+                const isActive = col.id === currentCollection;
+                const buttonClass = isActive
+                    ? 'bg-primary text-white shadow-md'
+                    : 'bg-white text-dark-text border border-gray-200 hover:bg-gray-100';
+
+                const button = document.createElement('button');
+                button.textContent = col.name;
+                button.className = `px-6 py-2 rounded-full font-semibold transition duration-300 transform hover:scale-[1.05] ${buttonClass}`;
+                button.onclick = () => filterProducts(col.id);
+                tabsContainer.appendChild(button);
+            });
+
+            // 2. Filtrar y Renderizar Productos
+            const filteredProducts = PRODUCTS_DATA.filter(p => currentCollection === 'Todos' || p.collection === currentCollection);
+            productListContainer.innerHTML = '';
+
+            if (filteredProducts.length === 0) {
+                productListContainer.innerHTML = `<p class="col-span-full text-center text-xl text-gray-500 py-10">No hay productos en la colección "${currentCollection}".</p>`;
+                return;
+            }
+
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-1 overflow-hidden group cursor-pointer';
+
+                // Usamos la primera imagen del primer color como preview
+                const imageUrl = product.colors[0]?.image || 'https://placehold.co/400x500/eeeeee/333333?text=Sin+Imagen';
+
+                productCard.innerHTML = `
+                    <div class="relative overflow-hidden h-72">
+                        <img src="${imageUrl}" alt="${product.name}" onerror="this.src='https://placehold.co/400x500/eeeeee/333333?text=Error+Img'" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition duration-300 flex items-end justify-center">
+                            <button onclick="event.stopPropagation(); openProductModal(${product.id})" class="mb-4 px-5 py-2 bg-primary text-white font-semibold rounded-full opacity-0 group-hover:opacity-100 transition duration-500 transform translate-y-full group-hover:translate-y-0 shadow-lg hover:bg-indigo-600">
+                                Ver Detalles
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <p class="text-sm text-gray-500">${product.collection}</p>
+                        <h4 class="text-lg font-bold mt-1 mb-1">${product.name}</h4>
+                        <p class="text-xl font-extrabold text-secondary">${formatCurrency(product.price)}</p>
+                    </div>
+                `;
+                // Asignar el evento del modal a la tarjeta completa
+                productCard.onclick = () => openProductModal(product.id);
+                productListContainer.appendChild(productCard);
+            });
+        };
+
+        /** Cambia la colección y vuelve a renderizar los productos. */
+        const filterProducts = (collectionId) => {
+            currentCollection = collectionId;
+            // Scroll a la sección de colecciones
+            document.getElementById('collections').scrollIntoView({ behavior: 'smooth' });
+            // Volver a renderizar
+            renderCollectionsAndProducts();
+        };
+
+        // =========================================================================
+        // LÓGICA DE MODALES
+        // =========================================================================
+
+        /** Abre y configura el modal de producto. */
+        const openProductModal = (productId) => {
+            selectedProduct = PRODUCTS_DATA.find(p => p.id === productId);
+            if (!selectedProduct) return;
+
+            // Reiniciar selecciones
+            selectedColor = selectedProduct.colors[0];
+            selectedSize = null;
+            
+            const quantityInput = document.getElementById('modal-quantity');
+            if (quantityInput) quantityInput.value = 1;
+
+            const sizeError = document.getElementById('size-error');
+            if (sizeError) sizeError.classList.add('hidden');
+
+            const modal = document.getElementById('product-modal');
+            const modalContent = document.getElementById('product-modal-content');
+            
+            const productName = document.getElementById('modal-product-name');
+            const productPrice = document.getElementById('modal-product-price');
+            
+            if (productName) productName.textContent = selectedProduct.name;
+            if (productPrice) productPrice.textContent = formatCurrency(selectedProduct.price);
+
+            // Renderizar Opciones
+            renderModalOptions(selectedProduct);
+
+            // Mostrar el modal con animación
+            if (modal && modalContent) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => {
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            }
+        };
+
+        /** Cierra el modal de producto. */
+        const closeProductModal = () => {
+            const modal = document.getElementById('product-modal');
+            const modalContent = document.getElementById('product-modal-content');
+
+            // Ocultar con animación
+            if (modal && modalContent) {
+                modalContent.classList.remove('scale-100', 'opacity-100');
+                modalContent.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    selectedProduct = null;
+                    selectedColor = null;
+                    selectedSize = null;
+                }, 300);
+            }
+        };
+
+        /** Renderiza las opciones de color y talla en el modal de producto. */
+        const renderModalOptions = (product) => {
+            // --- 1. Imágenes y Color ---
+            const imgContainer = document.getElementById('product-image-container');
+            const colorOptions = document.getElementById('modal-color-options');
+            if (imgContainer && colorOptions) {
+                colorOptions.innerHTML = '';
+                imgContainer.innerHTML = `<img id="product-main-image" src="${selectedColor.image}" alt="${product.name} - ${selectedColor.name}" class="w-full h-full object-cover rounded-lg" />`;
+
+                product.colors.forEach(color => {
+                    const isSelected = color.code === selectedColor.code;
+                    const button = document.createElement('button');
+                    button.title = color.name;
+                    // Manejar colores especiales como 'tie-dye' y el 'white'
+                    let buttonStyle = color.code === 'white' ? 'background-color: #e5e7eb;' : `background-color: ${color.code};`;
+                    if (color.code === 'tie-dye') {
+                        buttonStyle = 'background: linear-gradient(45deg, violet, indigo, blue, green, yellow, orange, red);';
+                    }
+
+                    button.className = `w-10 h-10 rounded-full border-2 transition duration-200 shadow-md ${isSelected ? 'border-primary scale-110' : 'border-gray-300 hover:border-primary'}`;
+                    button.style = buttonStyle;
+                    button.onclick = () => selectColor(color);
+                    colorOptions.appendChild(button);
+                });
+            } else {
+                console.error("Error en renderModalOptions: Faltan contenedores de imagen o color.");
+            }
+
+
+            // --- 2. Tallas ---
+            const sizeOptions = document.getElementById('modal-size-options');
+            if (sizeOptions) {
+                sizeOptions.innerHTML = '';
+
+                product.sizes.forEach(size => {
+                    const isSelected = size === selectedSize;
+                    const buttonClass = isSelected
+                        ? 'bg-primary text-white shadow-lg'
+                        : 'bg-white text-dark-text border border-gray-300 hover:bg-gray-100';
+
+                    const button = document.createElement('button');
+                    button.textContent = size;
+                    button.className = `px-4 py-2 rounded-full font-semibold transition duration-200 ${buttonClass}`;
+                    button.onclick = () => selectSize(size);
+                    sizeOptions.appendChild(button);
+                });
+            } else {
+                console.error("Error en renderModalOptions: Faltan contenedor de tallas.");
+            }
+        };
+
+        /** Maneja la selección de color con la animación de deslizamiento. */
+        const selectColor = (color) => {
+            selectedColor = color;
+            // Volver a renderizar opciones de color para actualizar la selección visual
+            renderModalOptions(selectedProduct);
+
+            const mainImage = document.getElementById('product-main-image');
+
+            if (mainImage) {
+                 // 1. Aplicar animación de slide out (ocultar)
+                mainImage.classList.remove('animate-fadeIn');
+                mainImage.classList.add('animate-slideOut'); // No existe, pero se simula reiniciando la animación
+
+                // 2. Cambiar la imagen y aplicar la animación de slide in
+                setTimeout(() => {
+                    mainImage.src = color.image;
+                    mainImage.alt = `${selectedProduct.name} - ${color.name}`;
+                    // Reiniciar animación (simular deslizamiento a la derecha)
+                    mainImage.classList.remove('animate-slideOut');
+                    mainImage.classList.add('animate-slideInRight');
+                }, 100); // Pequeño delay para que se sienta el cambio
+            } else {
+                console.warn("No se encontró la imagen principal para animar el cambio de color.");
+            }
+           
+        };
+
+        /** Maneja la selección de talla. */
+        const selectSize = (size) => {
+            selectedSize = size;
+            const sizeError = document.getElementById('size-error');
+            if (sizeError) sizeError.classList.add('hidden');
+            // Volver a renderizar opciones de talla para actualizar la selección visual
+            renderModalOptions(selectedProduct);
+        };
+
+
+        // =========================================================================
+        // LÓGICA DEL CARRITO
+        // =========================================================================
+
+        /** Actualiza el contador del carrito y el contenido del modal del carrito. */
+        const updateCartUI = () => {
+            const cartCountSpan = document.getElementById('cart-count');
+             // FIX: Verificar si el elemento existe
+            if (cartCountSpan) {
+                cartCountSpan.textContent = cart.length;
+            } else {
+                console.warn("No se encontró el contador de carrito.");
+            }
+            
+            renderCartItems();
+        };
+
+        /** Renderiza los ítems dentro del modal del carrito. */
+        const renderCartItems = () => {
+            // Usamos las variables globales inicializadas en window.onload (Punto 2 de la corrección)
+            if (!cartItemsContainer || !cartTotalSpan || !emptyCartMessage || !checkoutButton) {
+                // Ya que este error se imprime si la inicialización en window.onload falla (lo cual no debería pasar)
+                console.error("Error en renderCartItems: Faltan elementos DOM esenciales para el carrito. (No se inicializaron correctamente).");
+                return; 
+            }
+            
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                emptyCartMessage.classList.remove('hidden');
+                cartTotalSpan.textContent = formatCurrency(0);
+                checkoutButton.disabled = true;
+                return;
+            }
+
+            emptyCartMessage.classList.add('hidden');
+            checkoutButton.disabled = false;
+
+            cart.forEach(item => {
+                total += item.subtotal;
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'flex items-center space-x-4 border-b pb-4';
+                itemDiv.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg shadow-sm" />
+                    <div class="flex-grow">
+                        <p class="font-semibold text-dark-text">${item.name}</p>
+                        <p class="text-sm text-gray-500">Color: ${item.color} | Talla: ${item.size} | Cantidad: ${item.quantity}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-dark-text">${formatCurrency(item.subtotal)}</p>
+                        <button onclick="removeItemFromCart(${item.id})" class="text-red-500 hover:text-red-700 text-sm mt-1 transition">Quitar</button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemDiv);
+            });
+
+            cartTotalSpan.textContent = formatCurrency(total);
+        };
+
+        /** Elimina un ítem del carrito por su ID único. */
+        const removeItemFromCart = (itemId) => {
+            // Filtra la matriz del carrito, conservando solo los elementos cuyo ID no coincide con el itemId
+            cart = cart.filter(item => item.id !== itemId);
+            // Llama a updateCartUI para actualizar el contador y renderizar los items
+            updateCartUI(); 
+        };
+
+        // =========================================================================
+        // LÓGICA DE PEDIDO (WHATSAPP)
+        // =========================================================================
+
+        /** Abre el modal de confirmación de pedido. */
+        const openOrderModal = () => {
+            closeCartModal(); // Cerrar el modal del carrito
+            const modal = document.getElementById('order-modal');
+            const modalContent = document.getElementById('order-modal-content');
+
+            if (!modal || !modalContent) return; // FIX: Salir si los modales no existen
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        };
+
+        /** Cierra el modal de confirmación de pedido. */
+        const closeOrderModal = () => {
+            const modal = document.getElementById('order-modal');
+            const modalContent = document.getElementById('order-modal-content');
+            
+            if (!modal || !modalContent) return; // FIX: Salir si los modales no existen
+
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        };
+        
+        /** Cierra el modal del carrito. */
+        const closeCartModal = () => {
+            const modal = document.getElementById('cart-modal');
+            const modalContent = document.getElementById('cart-modal-content');
+             
+            if (!modal || !modalContent) return; // FIX: Salir si los modales no existen
+
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        };
+
+
+        // =========================================================================
+        // LÓGICA DEL SLIDER PRINCIPAL
+        // =========================================================================
+
+        /** Mueve el slider a la diapositiva especificada. */
+        const moveToSlide = (index) => {
+            // Utilizamos las variables globales inicializadas en window.onload
+            if (!slider || dots.length === 0) return;
+
+            if (index >= totalSlides) index = 0;
+            if (index < 0) index = totalSlides - 1;
+
+            currentSlide = index;
+            const offset = -currentSlide * 100;
+            slider.style.transform = `translateX(${offset}%)`;
+
+            dots.forEach((dot, i) => {
+                dot.classList.remove('opacity-100');
+                dot.classList.add('opacity-50');
+                if (i === currentSlide) {
+                    dot.classList.add('opacity-100');
+                }
+            });
+        };
+
+        /** Inicia la función de avance automático del slider. */
+        const startSliderAutoPlay = () => {
+             // Utilizamos las variables globales inicializadas en window.onload
+             if (slider && dots.length > 0) {
+                setInterval(() => {
+                    moveToSlide(currentSlide + 1);
+                }, 5000); // Cambia de imagen cada 5 segundos
+            }
+        };
+
+        // =========================================================================
+        // INICIALIZACIÓN (Todos los listeners y lookups del DOM se ejecutan aquí)
+        // =========================================================================
+
+        window.onload = function() {
+            // 1. Inicialización de Variables Globales del Slider
+            slider = document.getElementById('hero-slider');
+            const dotsContainer = document.getElementById('hero-dots');
+            if (dotsContainer) {
+                // Convertir NodeList a Array para usar forEach más adelante si es necesario
+                dots = Array.from(dotsContainer.querySelectorAll('button')); 
+            }
+            
+            // 1.1. Inicialización de Variables Globales del Carrito (Punto 1 de la corrección)
+            cartItemsContainer = document.getElementById('cart-items-container');
+            cartTotalSpan = document.getElementById('cart-total');
+            emptyCartMessage = document.getElementById('empty-cart-message');
+            checkoutButton = document.getElementById('checkout-btn');
+
+
+            // 2. Inicializar el renderizado de colecciones y productos
+            renderCollectionsAndProducts();
+            
+            // 3. Inicializar el slider principal
+            moveToSlide(0);
+            startSliderAutoPlay();
+            
+            // 4. Adjuntar todos los Event Listeners principales
+
+            // Lógica del Botón Añadir al Carrito (dentro del modal de producto)
+            const addToCartBtn = document.getElementById('add-to-cart-btn');
+            if (addToCartBtn) {
+                addToCartBtn.addEventListener('click', () => {
+                    if (!selectedSize) {
+                        const sizeError = document.getElementById('size-error');
+                        if (sizeError) sizeError.classList.remove('hidden');
+                        return;
+                    }
+        
+                    const quantityInput = document.getElementById('modal-quantity');
+                    const quantity = quantityInput ? parseInt(quantityInput.value) : 1;
+                    if (quantity < 1) return;
+        
+                    const newItem = {
+                        id: Date.now(),
+                        productId: selectedProduct.id,
+                        name: selectedProduct.name,
+                        price: selectedProduct.price,
+                        color: selectedColor.name,
+                        size: selectedSize,
+                        quantity: quantity,
+                        subtotal: selectedProduct.price * quantity,
+                        image: selectedColor.image
+                    };
+        
+                    cart.push(newItem);
+                    updateCartUI();
+                    closeProductModal();
+                });
+            }
+
+            // Lógica del Botón de Carrito (en el encabezado)
+            const cartButton = document.getElementById('cart-button');
+            if (cartButton) {
+                cartButton.addEventListener('click', () => {
+                    renderCartItems();
+                    const modal = document.getElementById('cart-modal');
+                    const modalContent = document.getElementById('cart-modal-content');
+                    
+                    if (!modal || !modalContent) return; 
+
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    setTimeout(() => {
+                        modalContent.classList.remove('scale-95', 'opacity-0');
+                        modalContent.classList.add('scale-100', 'opacity-100');
+                    }, 10);
+                });
+            }
+
+            // Lógica del Formulario de Pedido (Modal de WhatsApp)
+            const orderForm = document.getElementById('order-form');
+            if (orderForm) {
+                orderForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    const nameInput = document.getElementById('client-name');
+                    const phoneInput = document.getElementById('receiver-phone');
+                    const addressInput = document.getElementById('delivery-address');
+
+                    if (!nameInput || !phoneInput || !addressInput) {
+                        console.error("Error al obtener los campos del formulario de pedido.");
+                        return;
+                    }
+
+                    const name = nameInput.value.trim();
+                    const phone = phoneInput.value.trim();
+                    const address = addressInput.value.trim();
+                    const total = cart.reduce((sum, item) => sum + item.subtotal, 0);
+
+                    if (!name || !phone || !address) {
+                        return;
+                    }
+
+                    // 1. Construir el mensaje del pedido
+                    let message = `*NUEVO PEDIDO CLOTHES D.C.O.*\n\n`;
+                    message += `*Cliente:* ${name}\n`;
+                    message += `*Teléfono:* +502 ${phone}\n`;
+                    message += `*Dirección:* ${address}\n\n`;
+                    message += `*Detalle del Pedido:*\n`;
+
+                    cart.forEach((item, index) => {
+                        message += `${index + 1}. ${item.name} (${item.color}, Talla: ${item.size})\n`;
+                        message += `   - Cantidad: ${item.quantity}\n`;
+                        message += `   - Subtotal: ${formatCurrency(item.subtotal)}\n`;
+                    });
+
+                    message += `\n*TOTAL A PAGAR:* ${formatCurrency(total)}`;
+                    message += `\n\n_¡Gracias por tu compra! Te confirmaremos en breve._`;
+
+                    // 2. Codificar y enviar
+                    const encodedMessage = encodeURIComponent(message);
+                    const whatsappNumber = '50237380732'; 
+                    const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+                    window.open(whatsappLink, '_blank');
+
+                    // 3. Limpiar y cerrar
+                    cart = [];
+                    updateCartUI();
+                    orderForm.reset();
+                    closeOrderModal();
+                });
+            }
+
+            // Lógica para los puntos del slider (dots)
+            dots.forEach(dot => {
+                dot.addEventListener('click', (e) => {
+                    // Usamos el índice almacenado en data-index
+                    moveToSlide(parseInt(e.target.dataset.index));
+                });
+            });
+
+            // 5. Inicialización de la UI del carrito (Punto 3 de la corrección)
+            updateCartUI(); 
+        }
+    </script>
+</body>
+</html>
